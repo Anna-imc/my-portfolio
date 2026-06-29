@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海外整合营销操盘手 | Portfolio</title>
+    <style>
+        /* ==========================================================================
+           1. 全局设计系统 (Deep Dark & Apple Aesthetic)
+           ========================================================================= */
+        :root {
+            --bg-color: #050508;
+            --card-bg: rgba(18, 18, 26, 0.65);
+            --border-color: rgba(255, 255, 255, 0.06);
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            --neon-purple: #9d4edd;
+            --neon-glow: rgba(157, 78, 221, 0.25);
+            --liquid-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; background-color: var(--bg-color); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text-primary); overflow-x: hidden; }
+        body { min-height: 100vh; position: relative; padding-top: 60px; }
+
+        /* 视差背景流动气泡 */
+        .parallax-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; overflow: hidden;
+        }
+        .bg-orb {
+            position: absolute; width: 45vw; height: 45vw; border-radius: 50%;
+            background: radial-gradient(circle, rgba(157, 78, 221, 0.06) 0%, rgba(5, 5, 8, 0) 70%);
+            filter: blur(90px); animation: floating 25s infinite alternate ease-in-out;
+        }
+        .orb-1 { top: -10%; right: -5%; }
+        .orb-2 { bottom: 10%; left: -10%; background: radial-gradient(circle, rgba(37, 99, 235, 0.05) 0%, rgba(5, 5, 8, 0) 70%); }
+        @keyframes floating { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(40px, 60px) scale(1.1); } }
+
+        /* 液态玻璃旋转底层 */
+        .liquid-layer {
+            position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.015) 0%, transparent 40%);
+            transform-origin: center; animation: rotateLiquid 45s linear infinite; pointer-events: none; z-index: -1;
+        }
+        @keyframes rotateLiquid { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* 顶部高级毛玻璃导航栏 */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; height: 60px; 
+            background: rgba(5, 5, 8, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color); z-index: 100;
+            display: flex; align-items: center; justify-content: space-between; padding: 0 40px;
+        }
+        .nav-logo { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.05em; color: #fff; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--neon-purple); }
+
+        /* 布局基础 */
+        .container { max-width: 1250px; margin: 0 auto; padding: 0 30px; }
+        .section-block { padding: 100px 0; border-bottom: 1px solid var(--border-color); }
+        .block-title { font-size: 0.85rem; text-transform: uppercase; color: var(--neon-purple); font-weight: 700; letter-spacing: 0.1em; margin-bottom: 12px; display: block; }
+        .block-heading { font-size: 2.2rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 40px; color: #ffffff; }
+
+        /* 黄金双栏布局 */
+        .split-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items: start; }
+        .left-logic h3 { font-size: 1.6rem; font-weight: 600; margin-bottom: 20px; color: var(--text-primary); line-height: 1.3; }
+        .left-logic p { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px; }
+        
+        /* 便当盒与卡片系统 */
+        .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .bento-card {
+            background-color: rgba(12, 12, 20, 0.7); border: 1px solid var(--border-color); border-radius: 22px; padding: 32px;
+            display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: pulseBreathing 4s infinite alternate ease-in-out;
+        }
+        @keyframes pulseBreathing {
+            0% { box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 0px rgba(157, 78, 221, 0.02); border-color: rgba(255, 255, 255, 0.05); }
+            100% { box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 14px rgba(157, 78, 221, 0.15); border-color: rgba(157, 78, 221, 0.25); }
+        }
+        .bento-card:hover { transform: scale(1.02); border-color: var(--neon-purple); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 25px var(--neon-glow); z-index: 2; }
+        .bento-card h4 { font-size: 1.15rem; font-weight: 600; color: #ffffff; margin-bottom: 14px; }
+        .bento-card .badge { display: inline-block; font-size: 0.75rem; color: var(--neon-purple); background: rgba(157, 78, 221, 0.1); padding: 2px 8px; border-radius: 4px; margin-bottom: 16px; font-weight: 600; width: fit-content; }
+        
+        .span-2 { grid-column: span 2; }
+        .span-3 { grid-column: span 3; }
+
+        /* Apple 液态玻璃质感卡片 */
+        .glass-card {
+            background: var(--liquid-glass); backdrop-filter: blur(25px) saturate(180%); -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px; padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); position: relative; overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s;
+        }
+        .glass-card:hover { transform: translateY(-4px); border-color: rgba(157, 78, 221, 0.4); }
+
+        /* 标签 */
+        .tag-container { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+        .cap-tag { background: rgba(255,255,255,0.04); border: 1px solid var(--border-color); color: var(--text-primary); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 500; }
+        .cap-tag-large { background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); color: var(--text-primary); padding: 8px 16px; border-radius: 24px; font-size: 0.85rem; font-weight: 500; }
+        .en-tag { color: var(--text-secondary); font-size: 0.75rem; display: block; margin-bottom: 2px; }
+
+        /* 结果数字 */
+        .result-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .res-number { font-size: 2.5rem; font-weight: 700; background: linear-gradient(135deg, #fff 30%, var(--neon-purple) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+        .result-badge-card { background: rgba(157, 78, 221, 0.04); border: 1px solid rgba(157, 78, 221, 0.15); border-radius: 16px; padding: 20px; text-align: center; }
+        .res-num-large { font-size: 2.8rem; font-weight: 700; background: linear-gradient(180deg, #ffffff 40%, var(--neon-purple) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* 流程与链路线 */
+        .flow-container { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+        .flow-step { background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); padding: 24px; border-radius: 16px; }
+        .flow-step .num { font-size: 1.5rem; font-weight: 700; color: var(--neon-purple); margin-bottom: 12px; }
+        .flow-step h5 { font-size: 1rem; margin-bottom: 8px; color: #ffffff; }
+
+        /* 简易表格样式 */
+        .preview-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.8rem; text-align: left; }
+        .preview-table th { border-bottom: 2px solid rgba(255,255,255,0.1); padding: 8px; color: var(--neon-purple); font-weight: 600; }
+        .preview-table td { border-bottom: 1px solid var(--border-color); padding: 8px; color: var(--text-secondary); }
+
+        /* 纯文本段落 */
+        .desc-text { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; }
+
+        /* 响应式断点 */
+        @media (max-width: 950px) {
+            .split-layout, .bento-grid, .flow-container, .result-grid { grid-template-columns: 1fr; }
+            .span-2, .span-3 { grid-column: span 1; }
+            .navbar { padding: 0 20px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 动态视差背景层 -->
+    <div class="parallax-bg">
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+    </div>
+
+    <!-- 顶部高级导航栏 -->
+    <nav class="navbar">
+        <div class="nav-logo">OVERSEAS MARKETING PORTFOLIO</div>
+        <ul class="nav-links">
+            <li><a href="#about">个人介绍</a></li>
+            <li><a href="#case01">主案例：G7大单品打造</a></li>
+            <li><a href="#case02">案例02：美国主流达人新客突破</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <!-- ==========================================================================
+           SECTION 00：个人介绍区 (About Me)
+           ========================================================================== -->
+        <section id="about" class="section-block split-layout" style="padding-top: 120px;">
+            <div class="left-logic">
+                <!-- 小标题 -->
+                <span class="block-title">ABOUT ME · IDENTITY</span>
+                
+                <!-- 主标题 -->
+                <h1 style="font-size: 2.8rem; font-weight: 700; line-height: 1.2; margin-bottom: 28px; background: linear-gradient(180deg, #fff 60%, var(--text-secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    产品驱动型海外增长营销人
+                </h1>
+                
+                <!-- 正文段落 -->
+                <p style="font-size: 1.05rem; color: var(--text-primary); line-height: 1.7; margin-bottom: 18px;">
+                    具备约 4 年海外营销与市场拓展经验，聚焦新品上市、大单品打造、达人内容增长与多区域市场冷启动。
+                </p>
+                <p style="font-size: 1.05rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 18px;">
+                    以产品定位和增长问题为策略起点，结合目标人群洞察、内容路径设计与渠道资源整合，推动产品从市场认知建立到内容触达、转化验证和方法论沉淀。
+                </p>
+                <p style="font-size: 1.05rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 24px;">
+                    擅长在复杂项目中识别关键增长卡点，将单次营销执行转化为可复盘、可迁移、可复用的增长资产。
+                </p>
+                
+                <!-- 页面标签 -->
+                <div class="tag-container" style="margin-top: 30px;">
+                    <span class="cap-tag">新品上市策略</span>
+                    <span class="cap-tag">大单品打造</span>
+                    <span class="cap-tag">达人内容增长</span>
+                    <span class="cap-tag">海外市场拓展</span>
+                </div>
+            </div>
+
+            <!-- 右侧能力框架正式版 (已去掉个人照片，卡片高度自适应) -->
+            <div class="right-evidence">
+                <!-- 核心能力沉淀框架 -->
+                <div class="glass-card" style="padding: 36px 32px;">
+                    <div class="liquid-layer"></div>
+                    <h3 style="font-size: 1.2rem; margin-bottom: 24px; font-weight: 600; color: #ffffff; letter-spacing: 0.02em; display: flex; align-items: center; gap: 8px;">
+                        <span>💎</span> 核心能力沉淀框架
+                    </h3>
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <!-- 能力 1 -->
+                        <div style="background: rgba(255,255,255,0.02); padding: 16px 20px; border-radius: 14px; border: 1px solid var(--border-color); transition: border-color 0.3s;" onmouseover="this.style.borderColor='var(--neon-purple)'" onmouseout="this.style.borderColor='var(--border-color)'">
+                            <strong style="color: var(--neon-purple); font-size: 0.95rem; display: block; margin-bottom: 6px;">🎯 产品定位与增长判断</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">基于产品阶段、市场机会与增长卡点，明确项目目标与营销优先级。</p>
+                        </div>
+                        <!-- 能力 2 -->
+                        <div style="background: rgba(255,255,255,0.02); padding: 16px 20px; border-radius: 14px; border: 1px solid var(--border-color); transition: border-color 0.3s;" onmouseover="this.style.borderColor='var(--neon-purple)'" onmouseout="this.style.borderColor='var(--border-color)'">
+                            <strong style="color: var(--neon-purple); font-size: 0.95rem; display: block; margin-bottom: 6px;">⛓️ 人群策略与内容路径</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">围绕目标用户认知、购买动机与场景需求，设计差异化内容表达。</p>
+                        </div>
+                        <!-- 能力 3 -->
+                        <div style="background: rgba(255,255,255,0.02); padding: 16px 20px; border-radius: 14px; border: 1px solid var(--border-color); transition: border-color 0.3s;" onmouseover="this.style.borderColor='var(--neon-purple)'" onmouseout="this.style.borderColor='var(--border-color)'">
+                            <strong style="color: var(--neon-purple); font-size: 0.95rem; display: block; margin-bottom: 6px;">🚀 新品上市与大单品打造</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">推动产品从上市执行走向持续运营，形成可规模化增长的单品机会。</p>
+                        </div>
+                        <!-- 能力 4 -->
+                        <div style="background: rgba(255,255,255,0.02); padding: 16px 20px; border-radius: 14px; border: 1px solid var(--border-color); transition: border-color 0.3s;" onmouseover="this.style.borderColor='var(--neon-purple)'" onmouseout="this.style.borderColor='var(--border-color)'">
+                            <strong style="color: var(--neon-purple); font-size: 0.95rem; display: block; margin-bottom: 6px;">🌏 市场拓展与冷启动</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">结合区域市场特点与渠道资源，支持产品在新市场完成前期验证与起量。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==========================================================================
+           SECTION 01：主案例区 (G7 钛金迭代款海外上市)
+           ========================================================================== -->
+        <div id="case01" style="padding-top: 20px;">
+            <div style="display: flex; align-items: center; gap: 14px; margin-top: 60px;">
+                <span style="background: var(--neon-purple); width: 30px; height: 2px;"></span>
+                <span style="font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em; color: var(--neon-purple);">PRIMARY CASE</span>
+            </div>
+            
+            <!-- 01.1 项目封面 -->
+            <section class="section-block" style="border-bottom: 1px dashed var(--border-color);">
+                <div class="left-logic" style="max-width: 900px;">
+                    <span class="block-title">01 项目封面</span>
+                    <h2 style="font-size: 2.6rem; font-weight: 700; margin-bottom: 16px; line-height: 1.25;">G7 钛金迭代款海外上市与大单品打造项目</h2>
+                    <h3 style="font-size: 1.25rem; color: var(--text-secondary); font-weight: 400; margin-bottom: 24px;">从老款销售经验复盘，到高端品牌心智与内容资产建设</h3>
+                    <p style="font-size: 1.05rem; line-height: 1.7; color: var(--text-secondary);">
+                        <strong style="color: #fff;">一句话介绍：</strong>G7 钛金不是从 0 教育市场的全新品，而是在老款已有销售基础上推出的迭代升级款。项目目标是将产品从促销驱动型单品，升级为具备高端品牌心智和长期内容资产的大单品。
+                    </p>
+                    <div class="tag-container" style="margin-top: 24px;">
+                        <span class="cap-tag">上市策略制定</span><span class="cap-tag">大单品打造</span><span class="cap-tag">高端品牌心智建设</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 01.2 项目背景 -->
+            <section class="section-block" style="border-bottom: 1px dashed var(--border-color);">
+                <span class="block-title">02 项目背景</span>
+                <div class="glass-card" style="padding: 36px;">
+                    <div class="liquid-layer"></div>
+                    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 16px;">业务背景：不是从 0 教育市场，而是借迭代款上市打造大单品</h3>
+                    <p class="desc-text" style="font-size: 1.05rem; line-height: 1.7; color: var(--text-primary);">
+                        G7 钛金是基于老款销售基础推出的迭代升级款。老款已在海外核心市场有一定销售基础。因此，此次上市的核心判断是：重点不是盲目的产品线推新，而是重构该产品线在核心市场的内容表达、定位与长线增长路径。
+                    </p>
+                </div>
+            </section>
+
+            <!-- 01.3 营销难点 -->
+            <section class="section-block" style="border-bottom: 1px dashed var(--border-color);">
+                <span class="block-title">03 营销难点</span>
+                <h3 style="font-size: 1.6rem; font-weight: 600; margin-bottom: 30px;">核心痛点：增长卡点不在“有没有内容”，而在“内容是否服务品牌增长”</h3>
+                <div class="bento-grid">
+                    <div class="bento-card">
+                        <div><span class="badge">难点 1</span><h4>市场认知误判</h4><p class="desc-text" style="font-size:0.85rem;">原以为海外用户对技术认知不足，规划了大量基础科普。但调研后发现技术并非认知空白，继续科普将造成营销资源极大浪费。</p></div>
+                    </div>
+                    <div class="bento-card">
+                        <div><span class="badge">难点 2</span><h4>品牌资产不足</h4><p class="desc-text" style="font-size:0.85rem;">老款过往销售高度依赖低价 Coupon 和促销刺激，缺少持续沉淀的高溢价高端内容资产。</p></div>
+                    </div>
+                    <div class="bento-card">
+                        <div><span class="badge">难点 3</span><h4>渠道内容分散</h4><p class="desc-text" style="font-size:0.85rem;">YouTube、IG、TikTok 和 PR 各说各话，没有形成指向统一品牌词承接与转化的搜索闭环。</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 01.4 核心思路 -->
+            <section class="section-block" style="border-bottom: 1px dashed var(--border-color);">
+                <span class="block-title">04 核心思路</span>
+                <h3 style="font-size: 1.6rem; font-weight: 600; margin-bottom: 30px;">方法论思考：不是先盲目做内容，而是先准确判断增长路径</h3>
+                <div class="flow-container">
+                    <div class="flow-step"><div class="num">01</div><h5>品牌阶段</h5><p class="desc-text" style="font-size:0.8rem;">明确老款基础，走高端单品路线。</p></div>
+                    <div class="flow-step"><div class="num">02</div><h5>用户认知</h5><p class="desc-text" style="font-size:0.8rem;">深知用户懂原理，缺失购买理由。</p></div>
+                    <div class="flow-step"><div class="num">03</div><h5>内容路径</h5><p class="desc-text" style="font-size:0.8rem;">全面转向“为什么选 G7 钛金”。</p></div>
+                    <div class="flow-step"><div class="num">04</div><h5>转化路径</h5><p class="desc-text" style="font-size:0.8rem;">渠道协同，统一收拢至品牌词。</p></div>
+                    <div class="flow-step"><div class="num">05</div><h5>数据验证</h5><p class="desc-text" style="font-size:0.8rem;">紧盯品牌词搜索涨幅与复用率。</p></div>
+                </div>
+            </section>
+
+            <!-- 01.5 执行动作 -->
+            <section class="section-block" style="border-bottom: 1px dashed var(--border-color);">
+                <span class="block-title">05 执行动作</span>
+                <h3 style="font-size: 1.6rem; font-weight: 600; margin-bottom: 30px;">执行攻坚：从精准调研到全渠道内容表达重构</h3>
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    <div style="background: rgba(255,255,255,0.02); padding: 24px; border-radius: 16px; border: 1px solid var(--border-color);">
+                        <h4 style="color:#fff; font-size:1.15rem; margin-bottom:8px;">Action 1：验证市场认知假设</h4>
+                        <p class="desc-text">深挖海外热门科普、高赞文章及竞品链路，推翻“空白品类”假设，科学锁定真实市场底色。</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); padding: 24px; border-radius: 16px; border: 1px solid var(--border-color);">
+                        <h4 style="color:#fff; font-size:1.15rem; margin-bottom:8px;">Action 2：重构内容表达方向</h4>
+                        <p class="desc-text">收窄技术过滤，聚焦高端健康护理、材质设计与专业性，建立全新的核心关键词营销 Brief 框架。</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); padding: 24px; border-radius: 16px; border: 1px solid var(--border-color);">
+                        <h4 style="color:#fff; font-size:1.15rem; margin-bottom:8px;">Action 3：统一多渠道内容目标</h4>
+                        <p class="desc-text">划分清晰的渠道角色生态：YT 锚定硬核深度信任测评，IG 沉淀美学，TT 负责高能痛点 Hook 激发，PR 提供全网声量背书。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 01.6 路径设计 -->
+            <section class="section-block" style="border-bottom: 1px dashed var(--border-color);">
+                <span class="block-title">06 内容路径与转化路径设计</span>
+                <div class="glass-card split-layout" style="padding: 40px;">
+                    <div class="liquid-layer"></div>
+                    <div style="background: rgba(0,0,0,0.2); padding: 24px; border-radius: 14px; border: 1px solid var(--border-color);">
+                        <h4 style="color:#fff; margin-bottom:12px;">📍 内容路径（心智破局）</h4>
+                        <p class="desc-text" style="font-size:0.85rem; line-height:2;">基础技术底盘 $\rightarrow$ 差异化价值表达（为什么选我们） $\rightarrow$ 高端护理场景嵌入 $\rightarrow$ 品牌专业性交付 $\rightarrow$ 驱动全网搜索机制</p>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.2); padding: 24px; border-radius: 14px; border: 1px solid var(--border-color);">
+                        <h4 style="color:var(--neon-purple); margin-bottom:12px;">🎯 转化路径（全渠道收网）</h4>
+                        <p class="desc-text" style="font-size:0.85rem; line-height:2;">• YouTube (建立硬核深度信任)<br>• Instagram (沉淀高质美学视觉)<br>• TikTok (大流量 Hook 覆盖)<br>• PR (长效搜索背书) $\rightarrow$ 统一精准收拢于 Amazon/DTC 承接转化</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 01.7 结果与验证 -->
+            <section class="section-block" style="border-bottom: none;">
+                <span class="block-title">07 结果验证 & 08 认知沉淀</span>
+                <h3 style="font-size: 1.6rem; font-weight: 600; margin-bottom: 30px;">成果交付：沉淀健康科技硬件海外上市的可复用大单品定位资产</h3>
+                <div class="result-grid">
+                    <div class="result-badge-card"><div class="res-number">[Data]</div><div style="font-size:0.85rem; color:var(--text-secondary);">销量盘活升级为长效大单品</div></div>
+                    <div class="result-badge-card"><div class="res-number">资产化</div><div style="font-size:0.85rem; color:var(--text-secondary);">全链条沉淀差异化素材弹药包</div></div>
+                    <div class="result-badge-card"><div class="res-number">闭环化</div><div style="font-size:0.85rem; color:var(--text-secondary);">多渠道彻底杜绝资源分散各说各话</div></div>
+                    <div class="result-badge-card"><div class="res-number">方法论</div><div style="font-size:0.85rem; color:var(--text-secondary);">此打法打破低价依赖，提升全网品牌心智</div></div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==========================================================================
+           SECTION 02：案例二区 (美国主流内容带货新客突破)
+           ========================================================================== -->
+        <div id="case02" style="padding-top: 20px;">
+            <div style="display: flex; align-items: center; gap: 14px; margin-top: 60px;">
+                <span style="background: var(--neon-purple); width: 30px; height: 2px;"></span>
+                <span style="font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em; color: var(--neon-purple);">CASE 02</span>
+            </div>
+
+            <!-- 02.1 标题首屏 (左故事线 + 右核心结果数据卡) -->
+            <section class="section-block split-layout" style="border-bottom: 1px dashed var(--border-color);">
+                <div class="left-logic">
+                    <span class="block-title">Case 02 · Influencer Growth</span>
+                    <h2 style="font-size: 2.2rem; font-weight: 700; line-height: 1.3; margin-bottom: 20px; color: #ffffff;">
+                        黑五期间通过达人筛选模型与内容适配策略，<br>突破美国主流内容带货新客市场
+                    </h2>
+                    <p class="desc-text" style="font-size:1.05rem; margin-bottom:24px;">
+                        在公司缺少美国主流英语内容达人合作经验的情况下，我没有简单按粉丝量或报价选择达人，而是建立了“达人筛选模型 + 内容适配模型 + 达人库运营机制”，通过达人画像、粉丝场景、产品价格带、内容位置和节点档期的匹配，跑出多个 ROI ≥ 3 的美国主流内容达人合作案例，并沉淀出可复用的达人运营方法。
+                    </p>
+                    <div class="tag-container">
+                        <div class="cap-tag-large"><span class="en-tag">Influencer Strategy</span>美国主流英语内容达人</div>
+                        <div class="cap-tag-large"><span class="en-tag">New Customer Growth</span>非华人新客市场</div>
+                        <div class="cap-tag-large"><span class="en-tag">Creator Matching</span>Mainstream U.S. creators</div>
+                        <div class="cap-tag-large"><span class="en-tag">Black Friday Campaign</span>大促节点营销</div>
+                    </div>
+                </div>
+                
+                <div class="right-evidence" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+                    <div class="result-badge-card"><div class="res-num-large">ROI 5.4</div><div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">@MoriahCRobinson / G7</div></div>
+                    <div class="result-badge-card"><div class="res-num-large">ROI 9.8</div><div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">@Thepinkenvelope / H5 mini</div></div>
+                    <div class="result-badge-card"><div class="res-num-large">95%+</div><div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">全新非华人用户</div></div>
+                    <div class="result-badge-card"><div class="res-num-large">$39K</div><div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">黑五圣诞相关合作销额</div></div>
+                </div>
+            </section>
+
+            <!-- 02.2 业务背景与营销难点 -->
+            <section class="section-block split-layout" style="border-bottom: 1px dashed var(--border-color);">
+                <div class="left-logic">
+                    <span class="block-title">01 业务背景</span>
+                    <h3 style="font-size: 1.4rem; margin-bottom: 16px;">为什么要突破美国主流达人市场</h3>
+                    <p class="desc-text" style="margin-bottom:16px;">
+                        公司过往达人营销主要集中在华人市场，合作达人、内容语境、用户信任方式和产品表达方式都相对熟悉。但在黑五前，公司希望拓展美国主流英语内容达人，验证产品是否能进入更大的非华人新客市场。
+                    </p>
+                    <p class="desc-text" style="font-size: 0.9rem; font-weight: 500; color: var(--text-primary);">
+                        这个任务的难点不只是“找到达人发视频”，而是要解决选对达人、做对内容、沉淀复用的闭环问题。
+                    </p>
+                </div>
+                <div class="right-evidence">
+                    <span class="block-title">02 营销难点</span>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 12px; font-weight: 600;">为什么过去很难选对、做成、放量？</h3>
+                    <div style="display:flex; flex-direction:column; gap:10px;">
+                        <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-color); padding:12px; border-radius:10px; font-size:0.85rem;">
+                            <span style="color:var(--neon-purple); font-weight:700;">1. 头部达人报价高，试错成本高：</span>部分美国主流好物推荐达人报价在 $2,000+，回复率低且团队同期平均 ROI 不足 2。单纯看粉丝或报价极易踩坑。
+                        </div>
+                        <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-color); padding:12px; border-radius:10px; font-size:0.85rem;">
+                            <span style="color:var(--neon-purple); font-weight:700;">2. 纯佣达人难以放量：</span>纯佣模式达人主动性弱、内容排期不稳定、视频质量不可控，无法强力支撑黑五这种强节点大促。
+                        </div>
+                        <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-color); padding:12px; border-radius:10px; font-size:0.85rem;">
+                            <span style="color:var(--neon-purple); font-weight:700;">3. 缺少适配美国主流内容市场的判断模型：</span>原有市场合作经验无法直接复制，不同达人的粉丝习惯、价格接受度、内容信任方式、推荐场景都需要重新建立标准。
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 02.3 核心方法论大卡片系统 -->
+            <section class="section-block" style="border-bottom: 1px dashed var(--border-color);">
+                <span class="block-title">核心方法论 · Card System</span>
+                <h3 style="font-size: 1.6rem; font-weight: 600; margin-bottom: 30px;">拒绝流水线式铺人：建立三大专业增长模型</h3>
+                <div class="bento-grid">
+                    <div class="bento-card" style="background: linear-gradient(135deg, rgba(157, 78, 221, 0.05) 0%, rgba(255,255,255,0.01) 100%);">
+                        <div><span class="badge">Model 01</span><h4>达人筛选模型</h4><p class="desc-text" style="font-size:0.85rem;">打通“人群、内容、产品、效率、稳定性”五维评分卡，确保选对人、投对资。</p></div>
+                    </div>
+                    <div class="bento-card" style="background: linear-gradient(135deg, rgba(157, 78, 221, 0.05) 0%, rgba(255,255,255,0.01) 100%);">
+                        <div><span class="badge">Model 02</span><h4>内容适配模型</h4><p class="desc-text" style="font-size:0.85rem;">拆解四大原生匹配公式，让内容有机长在达人视频里，同时引爆深度转化。</p></div>
+                    </div>
+                    <div class="bento-card" style="background: linear-gradient(135deg, rgba(157, 78, 221, 0.05) 0%, rgba(255,255,255,0.01) 100%);">
+                        <div><span class="badge">Model 03</span><h4>达人库运营模型</h4><p class="desc-text" style="font-size:0.85rem;">构建科学分层与多维字段表，将单次合作沉淀为长期可跨节点复用的资产。</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 02.4 方法论深入：01 达人筛选模型（五维评分卡） -->
+            <section class="section-block" style="border-bottom: 1px dashed var(--border-color);">
+                <span class="block-title">03 核心方法论一 · 达人筛选模型</span>
+                <h3 style="font-size: 1.6rem; font-weight: 600; margin-bottom: 30px;">5-Dimension Creator Scoring Model (五维评分卡)</h3>
+                <div class="bento-grid">
+                    <div class="bento-card" style="animation:none;"><div><h4>1. 粉丝画像匹配</h4><p class="desc-text" style="font-size:0.8rem; line-height:1.5;">看粉丝是否以本土主流用户为主，是否具备好物推荐、健康、生活方式等潜在消费力。</p></div><span style="font-size:0.75rem; color:var(--neon-purple); margin-top:10px;">❓ 粉丝真的会买吗？</span></div>
+                    <div class="bento-card" style="animation:none;"><div><h4>2. 内容场景匹配</h4><p class="desc-text" style="font-size:0.8rem; line-height:1.5;">看达人是否长期深耕 gift guide / home finds / wellness 场景，确保产品能自然植入。</p></div><span style="font-size:0.75rem; color:var(--neon-purple); margin-top:10px;">❓ 植入过程自然吗？</span></div>
+                    <div class="bento-card" style="animation:none;"><div><h4>3. 产品价格带匹配</h4><p class="desc-text" style="font-size:0.8rem; line-height:1.5;">高调性精致达人配高溢价大单品；家庭好物类达人配低客单、轻决策、强礼品属性产品。</p></div><span style="font-size:0.75rem; color:var(--neon-purple); margin-top:10px;">❓ 适合推荐哪个产品？</span></div>
+                    <div class="bento-card" style="animation:none;"><div><h4>4. 商业效率判断</h4><p class="desc-text" style="font-size:0.8rem; line-height:1.5;">结合历史播放稳定性、内容长尾、大促转换潜力，综合评估潜在估算 ROI 是否能跑正。</p></div><span style="font-size:0.75rem; color:var(--neon-purple); margin-top:10px;">❓ 达人值不值得投？</span></div>
+                    <div class="bento-card" style="animation:none;"><div><h4>5. 合作稳定性</h4><p class="desc-text" style="font-size:0.8rem; line-height:1.5;">观察沟通回复速度、对 Brief 及视频位置的配合调整度，评估长期复用的深度可能。</p></div><span style="font-size:0.75rem; color:var(--neon-purple); margin-top:10px;">❓ 性能否成为长期资源？</span></div>
+                </div>
+            </section>
+
+            <!-- 02.5 方法论深入：02 内容适配模型 -->
+            <section class="section-block" style="border-bottom: 1px dashed var(--border-color);">
+                <span class="block-title">04 核心方法论二 · 内容适配模型</span>
+                <h3 style="font-size: 1.6rem; font-weight: 600; margin-bottom: 16px;">内容转化公式：好内容 = 达人原生内容 × 产品卖点 × 用户购买场景 × 节点转化理由</h3>
+                <p class="desc-text" style="margin-bottom:30px;">内容绝非盲目平移品牌生硬通稿，而是深度重组关键要素，确保内容长在达人原有的视频语境中。</p>
+                
+                <div class="bento-grid">
+                    <div class="glass-card span-2" style="padding: 30px;">
+                        <div class="liquid-layer"></div>
+                        <h4 style="margin-bottom:12px;">四项匹配核心原则</h4>
+                        <p class="desc-text" style="font-size:0.85rem; margin-bottom:10px;"><strong>• 达人原生内容匹配：</strong>拆解达人的视频 structure（单品深度 vs 合集），定制契合的体验语言或清单安利。</p>
+                        <p class="desc-text" style="font-size:0.85rem; margin-bottom:10px;"><strong>• 用户购买场景匹配：</strong>大促期间用户在寻找“实用、体面且有折扣的节日礼物”。内容须结合：健康护理 + 节日礼物 + 黑五优惠 + 达人真实体验。</p>
+                        <p class="desc-text" style="font-size:0.85rem;"><strong>• 内容位置匹配：</strong>视频坑位直接决定转化。从后置位硬伤调至视频首位，能成倍撬动转化率。</p>
+                    </div>
+                    <div class="bento-card" style="animation:none; background:rgba(255,255,255,0.01);">
+                        <h4>产品卖点精细化匹配</h4>
+                        <div style="margin-top:10px;">
+                            <span style="color:#fff; font-size:0.85rem; display:block; font-weight:600;">[G7 大单品话术]</span>
+                            <span style="font-size:0.75rem; color:var(--text-secondary);">差异化、高价值感、送礼体面、深度护理。</span>
+                        </div>
+                        <div style="margin-top:12px;">
+                            <span style="color:var(--neon-purple); font-size:0.85rem; display:block; font-weight:600;">[H5 mini 话术]</span>
+                            <span style="font-size:0.75rem; color:var(--text-secondary);">低客单、囤礼属性强、轻决策、黑五必冲。</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 02.6 方法论深入：03 达人运营与达人库管理 -->
+            <section class="section-block" style="border-bottom: 1px dashed var(--border-color);">
+                <span class="block-title">05 核心方法论三 · 达人运营与达人库管理</span>
+                <div class="split-layout">
+                    <div class="left-logic">
+                        <h3 style="font-size: 1.5rem;">达人库不是名单，而是可复用的增长资产</h3>
+                        <p class="desc-text">
+                            拒绝一次性粗放投放。我将达人按照合作阶段、价值标签、产品适配及复用潜力进行完整归档，并实施四层漏斗化分层运营。在黑五、圣诞、母亲节等关键营销节点，支持资源一键调用，极大缩减了重复开拓的边际成本。
+                        </p>
+                        <div style="background:rgba(255,255,255,0.02); padding:16px; border-radius:12px; border:1px solid var(--border-color); margin-top:20px;">
+                            <h4 style="font-size:0.95rem; color:#fff; margin-bottom:8px;">🎯 达人运营四层梯队（Tier System）</h4>
+                            <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.6;">
+                                <strong style="color:var(--neon-purple);">S级 (重点复用)：</strong>已验证高 ROI，直接锁定档期与推新。<br>
+                                <strong style="color:var(--neon-purple);">A级 (继续测试)：</strong>效果好，可轮换测试其他产品线。<br>
+                                <strong style="color:var(--text-primary);">B级 (优化重测)：</strong>有潜力，但需优化产品、内容或坑位。<br>
+                                <strong style="color:#444;">C级 (暂缓投入)：</strong>回复低或效果差，剔除首选池。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="glass-card" style="padding: 24px; min-height: 300px; display: flex; flex-direction: column; justify-content: center;">
+                        <div class="liquid-layer"></div>
+                        <span style="font-size:0.8rem; color:var(--neon-purple); font-weight:bold; display:block;">📊 达人库核心字段结构预览</span>
+                        <table class="preview-table">
+                            <tr><th>核心大类</th><th>高价值关键字段</th></tr>
+                            <tr><td>基础信息</td><td>平台、内容类型、平均播放、联系状态</td></tr>
+                            <tr><td>粉丝与内容标签</td><td>画像分布、礼品场景、高低客单匹配度、Amazon finds属性</td></tr>
+                            <tr><td>合作与流程控制</td><td>报价、历史建联周期、视频坑位、内容控制度</td></tr>
+                            <tr><td>出单效果数据</td><td>出单量、销售额、真实ROI、长尾出单、新客占比</td></tr>
+                            <tr><td>复用判定机制</td><td>推荐复用节点、风险标签、下次合作调整建议</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 02.7 执行举证：两大典型案例对比卡片 -->
+            <section class="section-block" style="border-bottom: 1px dashed var(--border-color);">
+                <span class="block-title">06 执行举证 · Case Studies</span>
+                <h3 style="font-size: 1.6rem; font-weight: 600; margin-bottom: 30px;">模型攻坚实战：从深度培育到逆风翻盘</h3>
+                <div class="split-layout" style="gap:30px;">
+                    <!-- 案例一 -->
+                    <div class="glass-card" style="padding:32px;">
+                        <div class="liquid-layer"></div>
+                        <span class="badge" style="background:rgba(157,78,221,0.15);">S级达人 · 深度沉淀</span>
+                        <h4 style="font-size:1.3rem; margin:8px 0 12px 0;">@MoriahCRobinson</h4>
+                        <p class="desc-text" style="font-size:0.85rem; margin-bottom:12px;">
+                            <strong>💡 策略判断：</strong>合作费较高（$1,800），但由于达人形象偏中产精致，粉丝对品质要求极高。坚决不走低价赠品路线，而是精细定制匹配具备极强高溢价差异化的 <strong>G7 产品</strong>。
+                        </p>
+                        <p class="desc-text" style="font-size:0.85rem; margin-bottom:14px;">
+                            <strong>🛠️ 操盘动作：</strong>高粘性建联长达 3 个月，多轮校准 Brief。黑五爆单后立即将其归入S级核心池，在紧随其后的<strong>圣诞档期</strong>无缝追加复用，轮换货盘推新 <strong>TS700</strong>。
+                        </p>
+                        <div style="background:rgba(0,0,0,0.2); padding:12px; border-radius:12px; font-size:0.8rem; border:1px solid var(--border-color);">
+                            💥 <strong>G7战绩：</strong>出单 78 单 | 销额 $9,754.49 | <strong>ROI ≈ 5.4</strong> (博主自发追加多期长尾)<br>
+                            🎄 <strong>圣诞复用：</strong>追加合作 TS700，再次成功斩获 <strong>45 单</strong> 长尾增量。
+                        </div>
+                    </div>
+
+                    <!-- 案例二 -->
+                    <div class="glass-card" style="padding:32px;">
+                        <div class="liquid-layer"></div>
+                        <span class="badge" style="background:rgba(37, 99, 235, 0.15); color:#3b82f6;">A级达人 · 纠偏翻盘</span>
+                        <h4 style="font-size:1.3rem; margin:8px 0 12px 0;">@Thepinkenvelope</h4>
+                        <p class="desc-text" style="font-size:0.85rem; margin-bottom:12px;">
+                            <strong>💡 策略判断：</strong>首次合作费用低（$175），但因选择高客单 H7U 且<strong>产品被放置于视频第三位</strong>，爆冷仅出 1 单。我没有盲目砍掉，而是深入分析其“礼品推荐”与“轻决策场景”的硬伤错配。
+                        </p>
+                        <p class="desc-text" style="font-size:0.85rem; margin-bottom:14px;">
+                            <strong>🛠️ 操盘动作：</strong>黑五前一个月重新谈判纠偏：① 硬性把产品调整至<strong>视频第一位</strong>开篇轰炸；② 将产品降维调换为极低决策门槛、完美切入大促囤礼心智的 <strong>H5 mini</strong>。
+                        </p>
+                        <div style="background:rgba(0,0,0,0.2); padding:12px; border-radius:12px; font-size:0.8rem; border:1px solid var(--border-color);">
+                            📉 <strong>首次尝试：</strong>高客单 + 视频尾部坑位 $\rightarrow$ 惨淡出单 1 单，潜伏成长卡点。<br>
+                            🚀 <strong>黑五调整：</strong>调至视频首位 + 货盘更换 H5 mini $\rightarrow$ 斩获 35 单 | <strong>ROI ≈ 9.8</strong>！
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 02.8 结果数据 -->
+            <section class="section-block" style="border-bottom: 1px dashed var(--border-color);">
+                <span class="block-title">07 项目最终结果 · Results</span>
+                <h3 style="font-size: 1.6rem; font-weight: 600; margin-bottom: 30px;">数据成果：全面跑通美国主流内容带带货模型</h3>
+                <p class="desc-text" style="margin-bottom:24px;">在黑五圣诞大促期间，通过该套模型化运作，团队斩获了远高出同期大盘平均水平的增长成效：</p>
+                <div class="result-grid">
+                    <div class="result-badge-card"><div class="res-num-large">$39K</div><div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">黑五圣诞总销售额</div></div>
+                    <div class="result-badge-card"><div class="res-num-large">95%+</div><div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">全新非华人纯净新客</div></div>
+                    <div class="result-badge-card"><div class="res-num-large">ROI 9.8</div><div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">达人修正最大投资回报率</div></div>
+                    <div class="result-badge-card"><div class="res-num-large">≥ 3</div><div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">跑通多个标杆达人案例</div></div>
+                </div>
+                <p class="desc-text" style="margin-top:20px; font-size:0.9rem;">相比同期团队其他白人/英语达人普遍合作 ROI 不足 2 的现状，本案例全面验证了高匹配打法在非华人主流新客市场的破局机会。</p>
+            </section>
+
+            <!-- 02.9 认知沉淀 -->
+            <section class="section-block" style="none; padding-bottom:120px;">
+                <span class="block-title">08 认知沉淀 · Methodology</span>
+                <div class="glass-card" style="padding: 40px; text-align: center;">
+                    <div class="liquid-layer"></div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 20px;">“达人营销不是寻找粉丝最多的人，而是寻找最适合这个产品、节点和场景的人。”</h3>
+                    <p class="desc-text" style="max-width: 800px; margin: 0 auto; font-size:1rem;">
+                        我不是把达人合作当成一次性的短线流量投放，而是通过“筛选、适配、运营、复盘”的闭环机制，将其沉淀为一套可量化、可筛选、可跨营销节点高频复用的<strong>品牌数字化增长资产</strong>。
+                    </p>
+                </div>
+            </section>
+        </div>
+
+    </div>
+
+    <!-- 简易视差流动特效 JS -->
+    <script>
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const orb1 = document.querySelector('.orb-1');
+            const orb2 = document.querySelector('.orb-2');
+            if(orb1 && orb2) {
+                orb1.style.transform = `translate(${scrolled * 0.04}px, ${scrolled * 0.06}px) scale(${1 + scrolled * 0.0001})`;
+                orb2.style.transform = `translate(${-scrolled * 0.03}px, ${-scrolled * 0.04}px) scale(${1 - scrolled * 0.0001})`;
+            }
+        });
+    </script>
+</body>
+</html>
